@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "prompt-engineering",
-      "description": "Refine a draft prompt into a clear, structured prompt, asking up to 3 framing questions first, or diagnose why a prompt underperforms.",
+      "description": "Refine a draft prompt into a clear, structured prompt, asking up to 3 framing questions first.",
       "author": {
         "name": "Eka Wijaya Susilo"
       },

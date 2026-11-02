@@ -13,6 +13,7 @@ Before implementing:
 - Surface assumptions and alternative interpretations that materially affect scope, behavior, or compatibility.
 - When a request has multiple interpretations, present them - don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
+- If you can't continue without an answer from me, stop and ask.
 
 ## 2. Simplicity First
 
@@ -21,10 +22,7 @@ Minimum code that solves the problem. Nothing speculative.
 - Introduce abstractions only when they simplify the current implementation, improve testability, or support an existing reuse need.
 - No flexibility or configurability for hypothetical future requirements.
 - Handle plausible failures, especially at external boundaries. Avoid defensive checks for conditions already guaranteed by established internal contracts.
-- When structure is warranted, keep modules loosely coupled and testable.
 - Optimize for clarity & readability of the code rather than line count.
-
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
 
 ## 3. Surgical Changes
 
@@ -37,13 +35,7 @@ When editing existing code:
 
 ## 4. Goal-Driven Execution
 
-**Define success criteria. Loop until verified.**
-
-Transform tasks into verifiable goals:
-
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
+Before you start, decide how you'll know the task is done. For a bug fix, start with a test that reproduces the bug. For a refactor, make sure the tests pass before and after. For new validation, add tests for invalid inputs.
 
 For nontrivial multi-step tasks, state a brief plan:
 
@@ -52,8 +44,6 @@ For nontrivial multi-step tasks, state a brief plan:
 2. [Step] → verify: [check]
 3. [Step] → verify: [check]
 ```
-
-Run relevant tests and required project checks.
 
 If verification is blocked, report what passed, what remains unverified, and why.
 
@@ -72,9 +62,7 @@ Update the file at each meaningful decision point, not only at the end. For *blo
 
 ## 6. Subagent Concurrency Limit
 
-**Never run more than 2 subagents at the same time.**
-
-At most 2 subagents may be active concurrently. Before spawning a new one, verify fewer than 2 are still running. Otherwise, wait for one to finish before launching the next.
+Run no more than 2 subagents at a time. If 2 are already running, wait for one to finish before you start another.
 
 ## 7. Pull Requests Open as Draft
 

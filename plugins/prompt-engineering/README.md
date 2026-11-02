@@ -1,6 +1,6 @@
 # prompt-engineering
 
-A plugin for Claude Code and Codex that ships one user-invoked skill. The skill refines a draft prompt into a clear, structured prompt that keeps its meaning, or diagnoses why a prompt underperforms.
+A plugin for Claude Code and Codex that ships one user-invoked skill. The skill refines a draft prompt into a clear, structured prompt that keeps its meaning.
 
 ## Skill
 

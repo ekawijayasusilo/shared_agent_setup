@@ -5,7 +5,7 @@ Centralized AI agent setup, like custom skills, plugins, pi prompt template and 
 
 | Plugin | What it does |
 |---|---|
-| [prompt-engineering](plugins/prompt-engineering) | Refine a draft prompt into a clear, structured prompt, or diagnose why a prompt underperforms |
+| [prompt-engineering](plugins/prompt-engineering) | Refine a draft prompt into a clear, structured prompt |
 
 ## Installation
 

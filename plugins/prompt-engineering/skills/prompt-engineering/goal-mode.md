@@ -2,13 +2,6 @@
 
 Loaded when the goal-mode gate in [SKILL.md](SKILL.md) passes. Produce a recommendation plus a copy-ready `/goal` command; never activate goal mode yourself.
 
-## How /goal works (shapes everything below)
-
-- Setting a goal starts a turn immediately with the condition text as the directive — there is no separate task message. The goal must carry the task itself or name the artifact that defines it.
-- After each turn, a small fast model (the evaluator) judges the condition against the conversation only. It runs no commands and reads no files: every condition must be provable by output Claude runs and prints (e.g. "`npm test` exits 0").
-- The condition is limited to 4,000 characters.
-- The goal stays active until the evaluator confirms the condition or the user runs `/goal clear`.
-
 ## Confirm the decision
 
 The gate already screened for long-horizon shape. Confirm before writing — recommend only on strong evidence of BOTH:
@@ -31,7 +24,7 @@ Borderline means no. When the decision flips to no here, return the refined prom
 1. Extract from the refined prompt: the scope anchor (plan file, spec, issue, file set), the done-state, and the verification checks available in the prompt or repo context. Complete when each is identified or marked absent.
 2. Draft the `/goal`: task directive plus the smallest useful combination of the elements below. Embed a short refined prompt directly; past ~3,500 characters, anchor to the artifact instead ("Execute the plan in `<path>` …"). Complete when the draft has a directive and a definition of done in ≤4,000 characters.
 3. Ground-check: every command, path, and tool in the goal traces to the refined prompt or known repo context. Replace ungrounded checks with "identify and run the project's test command" or drop them. Complete when nothing is invented.
-4. Condition-check: every completion condition is binary and outcome-oriented ("tests pass", not "run the tests"), provable by output Claude will print. Complete when no condition requires the evaluator to inspect external state.
+4. Condition-check: every completion condition is binary and outcome-oriented ("tests pass", not "run the tests"), provable by output Claude will print. Complete when every condition can be judged from the printed output alone.
 5. Emit the output shape below. Complete when the recommendation names the triggering characteristics and the `/goal` block is copy-ready.
 
 **Elements** — smallest useful combination; omit what the task doesn't need:
@@ -45,7 +38,7 @@ Borderline means no. When the decision flips to no here, return the refined prom
 7. Final report — summary of changes, verification results, unresolved failures, remaining risks
 8. Optional turn/time bound — e.g. "or stop after 20 turns" — when runaway risk matters
 
-**Rules:** complete — every condition legitimate completion requires; bounded — no unrelated repo-wide cleanup; concise — consolidate overlapping criteria, no evaluator noise.
+**Rules:** complete — every condition legitimate completion requires; bounded — no unrelated repo-wide cleanup; concise — consolidate overlapping criteria, no noise.
 
 ## Output shape
 
