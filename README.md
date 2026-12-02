@@ -23,6 +23,12 @@ codex plugin marketplace add ekawijayasusilo/shared_agent_setup
 codex plugin add prompt-engineering@swe-skills
 ```
 
+### Antigravity CLI
+
+```bash
+agy plugin install https://github.com/ekawijayasusilo/shared_agent_setup/tree/main/plugins/prompt-engineering
+```
+
 ### Any agent, via skills.sh
 
 ```bash
