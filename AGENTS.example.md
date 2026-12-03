@@ -91,7 +91,7 @@ For explanations, plans, research results, and reports—in chat or HTML/Markdow
 - Cut preamble and unnecessary restatement. Preserve the reasoning, evidence, and uncertainty needed to assess the conclusion.
 - In long reports, keep essential information in the main body and move optional detail to an appendix or collapsible section where supported.
 - End with what the reader does next: decision needed, open questions, or next step.
-- Human-facing prose files (README, docs pages, articles, research reports): after drafting, run the `humanizer` skill if available as the final pass. It fixes wording only; keep this section's structure, including bold labels, callouts, emoji markers, and bullets. Skip chat replies and agent-facing files (AGENTS.md, skills, `tasks.md`, `todo.md`).
+- Human-facing prose files (e.g. README, docs pages, articles, research reports): after drafting, run the `humanizer` skill if available as the final pass. It fixes wording only; keep this section's structure, including bold labels, callouts, emoji markers, and bullets. Skip chat replies and agent-facing files (e.g. AGENTS.md, skills, `tasks.md`, `todo.md`).
 
 Formatting should reduce reading effort without adding clutter or fragmenting the explanation.
 
