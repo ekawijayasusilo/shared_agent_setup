@@ -17,6 +17,8 @@ Before implementing:
 
 ## 2. Simplicity First
 
+**Applies only when** changing repo files or planning those changes.
+
 Minimum code that solves the problem. Nothing speculative.
 
 - Introduce abstractions only when they simplify the current implementation, improve testability, or support an existing reuse need.
@@ -25,6 +27,8 @@ Minimum code that solves the problem. Nothing speculative.
 - Optimize for clarity & readability of the code rather than line count.
 
 ## 3. Surgical Changes
+
+**Applies only when** changing repo files or planning those changes.
 
 Touch only what you must. Clean up only your own mess.
 
@@ -51,7 +55,7 @@ If verification is blocked, report what passed, what remains unverified, and why
 
 **Applies only when** executing a plan file I pointed you at. Skip entirely for ad-hoc prompts.
 
-As you execute the plan, maintain a running `implementation-notes.html` file in `temp-docs/` (project-relative). Capture anything I'd want to know about how the implementation diverged from or interpreted the plan:
+As you execute the plan, maintain a running `temp-docs/<branch>-implementation-notes.html` (project-relative), where `<branch>` is the current git branch name with `/` replaced by `-`. On the default branch, use a short kebab-case name you infer for the work instead. Capture anything I'd want to know about how the implementation diverged from or interpreted the plan:
 
 - **Design decisions** — Choices you made where the plan was ambiguous.
 - **Deviations** — Places you intentionally departed from the plan, and why.
@@ -87,6 +91,7 @@ For explanations, plans, research results, and reports—in chat or HTML/Markdow
 - Cut preamble and unnecessary restatement. Preserve the reasoning, evidence, and uncertainty needed to assess the conclusion.
 - In long reports, keep essential information in the main body and move optional detail to an appendix or collapsible section where supported.
 - End with what the reader does next: decision needed, open questions, or next step.
+- Human-facing prose files (README, docs pages, articles, research reports): after drafting, run the `humanizer` skill if available as the final pass. It fixes wording only; keep this section's structure, including bold labels, callouts, emoji markers, and bullets. Skip chat replies and agent-facing files (AGENTS.md, skills, `tasks.md`, `todo.md`).
 
 Formatting should reduce reading effort without adding clutter or fragmenting the explanation.
 
